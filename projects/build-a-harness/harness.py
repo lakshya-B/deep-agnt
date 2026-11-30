@@ -72,3 +72,12 @@ def tool_specs():
                         }
         }
     ]
+
+
+def format_tests(result):
+    summary = result["summary"]
+    failures = result["failures"]
+    if failures:
+        formatted_failures = "\n  ".join([failure for failure in failures])
+        return f"{summary}\n  {formatted_failures}"
+    return f"{summary}"
