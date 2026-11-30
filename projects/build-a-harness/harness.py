@@ -8,3 +8,67 @@ def tool_spec(name, description, properties=None, required=None):
             "required" : [] if not required else required
         }
     }
+
+
+def tool_specs():
+    return [
+        {"name": "list_files",
+         "description": "List all files in the project directory.",
+         "input_schema":{
+            "type" : "object",
+            "properties" : {},
+            "required" : []
+                        }
+         },
+        {"name": "read_file",
+        "description": "Read the contents of a file at the given path.",
+        "input_schema":{
+            "type" : "object",
+            "properties" : {
+                "path": {
+                    "type": "string",
+                    "description": "path to read from"
+                }
+            },
+            "required" : ["path"]
+                       }
+        },
+        {"name": "write_file",
+        "description": "Write the complete content to the file at the given path, replacing its existing contents; ensure changes are consistent with tests/.",
+        "input_schema":{
+            "type" : "object",
+            "properties" : {
+                "path": {
+                    "type": "string",
+                    "description": "path to write to"
+                },
+                "content" : {
+                    "type": "string",
+                    "description": "text to be written"
+                }
+            },
+            "required" : ["path", "content"]
+                        }
+        },
+        {"name": "grep",
+        "description": "Search for occurrences of a pattern across project files.",
+        "input_schema":{
+            "type" : "object",
+            "properties" : {
+                "pattern": {
+                    "type": "string",
+                    "description": "pattern you are searching for"
+                }
+            },
+            "required" : ["pattern"]
+                        }
+        },
+        {"name": "run_tests",
+        "description": "Run the project's test suite and return the results.",
+        "input_schema":{
+            "type" : "object",
+            "properties" : {},
+            "required" : []
+                        }
+        }
+    ]
