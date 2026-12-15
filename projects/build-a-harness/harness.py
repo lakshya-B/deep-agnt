@@ -96,3 +96,10 @@ def run_tool(workspace, name, arguments):
         return format_tests(workspace.run_tests())
     else:
         raise ValueError(f"unknown tool '{name}'; the tools are list_files, read_file, write_file, grep, run_tests")
+
+
+def guard_write(path):
+    parts = path.split("/")
+
+    if "tests" in parts:
+        return f"refused: {path} is under tests/, and the tests are not yours to change"
