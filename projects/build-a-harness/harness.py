@@ -81,3 +81,18 @@ def format_tests(result):
         formatted_failures = "\n  ".join([failure for failure in failures])
         return f"{summary}\n  {formatted_failures}"
     return f"{summary}"
+
+
+def run_tool(workspace, name, arguments):
+    if name == "list_files":
+        return "\n".join(workspace.list())
+    elif name == "read_file":
+        return workspace.read(arguments["path"])
+    elif name == "write_file":
+        return workspace.write(arguments["path"], arguments["content"])
+    elif name == "grep":
+        return "\n".join(workspace.grep(arguments["pattern"])) if workspace.grep(arguments["pattern"]) else "(no matches)"
+    elif name == "run_tests":
+        return format_tests(workspace.run_tests())
+    else:
+        raise ValueError(f"unknown tool '{name}'; the tools are list_files, read_file, write_file, grep, run_tests")
