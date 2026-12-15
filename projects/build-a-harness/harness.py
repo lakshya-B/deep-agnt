@@ -103,3 +103,15 @@ def guard_write(path):
 
     if "tests" in parts:
         return f"refused: {path} is under tests/, and the tests are not yours to change"
+
+
+def call_tool(workspace, block):
+    if block["name"] == "write_file":
+        msg = guard_write(block["input"]["path"])
+        if msg:
+            return (msg, True)
+    try:
+        reply = run_tool(workspace, block["name"], block["input"])
+        return (reply, False)
+    except Exception as e:
+        return (f"{type(e).__name__ }: {str(e)}", True)
