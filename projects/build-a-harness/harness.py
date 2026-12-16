@@ -119,3 +119,12 @@ def call_tool(workspace, block):
 
 def tool_result(block, content, is_error=False):
     return {"type": "tool_result", "tool_use_id": block["id"], "content": str(content)} if not is_error else {"type": "tool_result", "tool_use_id": block["id"], "content": str(content), "is_error": True}
+
+
+def system_prompt():
+    return """
+    Always read before changing any file.
+    When modifying a file, send the complete contents of the file.
+    Always run the tests after making changes.
+    Never change anything under tests/.
+    """
