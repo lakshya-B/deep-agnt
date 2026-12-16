@@ -141,3 +141,15 @@ def text_of(reply):
             if item["type"] == "text":
                 user_content.append(item["text"].strip())
     return "\n".join(user_content) if user_content else ""
+
+
+def turn_results(workspace, reply):
+    output = []
+    for block in reply["content"]:
+        if block["type"] == "tool_use":
+            message, is_error = call_tool(workspace, block)
+            output.append(tool_result(block, message, is_error))
+        else:
+            continue
+
+    return {'role': 'user', 'content': output}
