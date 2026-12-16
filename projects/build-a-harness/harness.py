@@ -132,3 +132,12 @@ def system_prompt():
 
 def open_conversation(task):
     return [{'role': 'user', 'content': task}]
+
+
+def text_of(reply):
+    user_content = []
+    if "content" in reply:
+        for item in reply["content"]:
+            if item["type"] == "text":
+                user_content.append(item["text"].strip())
+    return "\n".join(user_content) if user_content else ""
