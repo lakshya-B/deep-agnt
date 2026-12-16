@@ -128,3 +128,7 @@ def system_prompt():
     Always run the tests after making changes.
     Never change anything under tests/.
     """
+
+
+def open_conversation(task):
+    return [{'role': 'user', 'content': task}]
