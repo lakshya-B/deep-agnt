@@ -15,3 +15,9 @@ def cosine(a, b):
     for i in range(len(a)):
         dot += a[i] * b[i]
     return (dot)/(norm_a * norm_b)
+
+
+def embed_texts(embedder, texts):
+    if not texts:
+        return []
+    return embedder.embed(texts)
