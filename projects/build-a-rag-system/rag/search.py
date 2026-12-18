@@ -30,3 +30,12 @@ def build_index(embedder, chunks):
     for chunk, vector in zip(chunks, vectors):
         output.append({"chunk": chunk, "vector": vector})
     return output
+
+
+def nearest(index, vector, k=3):
+    scores = {}
+    for chunk in index:
+        similarity = cosine(chunk["vector"], vector)
+        scores[chunk["chunk"]] = similarity
+    near_vectors = sorted(scores, key=scores.get, reverse=True)
+    return near_vectors if len(near_vectors)<k else near_vectors[:k]
