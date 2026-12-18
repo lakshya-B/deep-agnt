@@ -21,3 +21,12 @@ def embed_texts(embedder, texts):
     if not texts:
         return []
     return embedder.embed(texts)
+
+
+def build_index(embedder, chunks):
+    texts = [chunk["text"] for chunk in chunks]
+    vectors = embed_texts(embedder, texts)
+    output = []
+    for chunk, vector in zip(chunks, vectors):
+        output.append({"chunk": chunk, "vector": vector})
+    return output
