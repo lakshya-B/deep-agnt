@@ -18,3 +18,15 @@ def pack(paras, max_words):
     if curr_para:
         chunks.append(curr_para)
     return chunks
+
+
+def chunk_docs(docs, max_words=80):
+    output = []
+    for key, text in docs.items():
+        paras = paragraphs(text)
+        chunks = pack(paras, max_words)
+        count = 0
+        while count < len(chunks):
+            output.append({"id":f"{key}:{count}", "doc": key, "text": chunks[count]})
+            count += 1
+    return output
