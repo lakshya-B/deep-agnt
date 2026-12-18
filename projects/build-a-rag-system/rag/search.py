@@ -1,0 +1,17 @@
+def norm(a):
+    sq_sum = 0
+    for i in a:
+        sq_sum += i * i
+    return (sq_sum) ** (0.5)
+
+def cosine(a, b):
+    if not a or not b:
+        return 0.0
+    norm_a = norm(a)
+    norm_b = norm(b)
+    if not norm_a or not norm_b:
+        return 0.0
+    dot = 0
+    for i in range(len(a)):
+        dot += a[i] * b[i]
+    return (dot)/(norm_a * norm_b)
