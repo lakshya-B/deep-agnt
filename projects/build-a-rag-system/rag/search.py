@@ -39,3 +39,8 @@ def nearest(index, vector, k=3):
         scores.append((similarity, item["chunk"]))
     scores.sort(key=lambda x: x[0], reverse=True)
     return [chunk for score, chunk in scores[:k]]
+
+
+def search(embedder, index, question, k=3):
+    vector = embed_texts(embedder, [question])[0]
+    return nearest(index, vector, k)
