@@ -34,3 +34,10 @@ def answer_question(model, embedder, index, question, k=3):
 def abstained(answer):
     normalize = lambda s: s.strip().removesuffix(".").strip().lower()
     return normalize(answer) == normalize(NO_ANSWER)
+
+
+def answer_or_abstain(model, embedder, index, question, k=3):
+    result = answer_question(model, embedder, index, question, k)
+    if abstained(result["answer"]):
+        return {"answer": NO_ANSWER, "sources": []}
+    return result
