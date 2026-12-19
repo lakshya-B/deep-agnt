@@ -13,3 +13,24 @@ def sentences(text):
         result.append(last)
 
     return result
+
+
+def is_supported(model, sentence, sources):
+    system = (
+        "Determine whether the given sentence is supported by the provided sources. "
+        "Reply with only YES or NO."
+    )
+
+    messages = [
+        {
+            "role": "user",
+            "content": (
+                f"Sources:\n{numbered(sources)}\n\n"
+                f"Sentence: {sentence}"
+            )
+        }
+    ]
+
+    reply = ask_model(model, system, messages)
+
+    return reply.strip().lower().startswith("yes")
