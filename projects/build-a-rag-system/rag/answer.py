@@ -16,3 +16,16 @@ def cited_chunks(chunks, answer):
         if 1 <= cite <= chunk_len:
             output.append(chunks[cite - 1])
     return output
+
+
+def answer_question(model, embedder, index, question, k=3):
+
+    retrieved = hybrid_search(embedder, index, question, k)
+
+    kept = fit(retrieved, CONTEXT_WORDS)
+
+    prompt = rag_messages(question, kept)
+
+    answer = ask_model(model, prompt["system"], prompt["messages"])
+
+    return {"answer": answer, "sources": cited_chunks(kept, answer)}
