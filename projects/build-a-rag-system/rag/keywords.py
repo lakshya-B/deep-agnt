@@ -12,3 +12,11 @@ def keyword_rank(chunks, question):
         scores.append((chunk["id"], count))
     scores.sort(key=lambda x: x[1], reverse=True)
     return [chunk_id for chunk_id, count in scores]
+
+
+def rrf(rankings, k=60):
+    scores = {}
+    for ranking in rankings:
+        for i, doc_id in enumerate(ranking):
+            scores[doc_id] = scores.get(doc_id, 0) + (1 / (k + i + 1))
+    return sorted(scores, key=lambda doc_id: scores[doc_id], reverse=True)
