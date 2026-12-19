@@ -34,3 +34,10 @@ def is_supported(model, sentence, sources):
     reply = ask_model(model, system, messages)
 
     return reply.strip().lower().startswith("yes")
+
+
+def unsupported(model, answer, sources):
+    if abstained(answer):
+        return []
+
+    return [sentence for sentence in sentences(answer) if not is_supported(model, sentence, sources)]
