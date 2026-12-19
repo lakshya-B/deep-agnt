@@ -5,8 +5,7 @@ def sentences(text):
     for i, char in enumerate(text):
         if char in ".!?" and i + 1 < len(text) and text[i + 1].isspace():
             sentence = text[start:i + 1].strip()
-            if sentence:
-                result.append(sentence)
+            result.append(sentence)
             start = i + 1
 
     last = text[start:].strip()
