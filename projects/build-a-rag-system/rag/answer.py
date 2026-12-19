@@ -29,3 +29,8 @@ def answer_question(model, embedder, index, question, k=3):
     answer = ask_model(model, prompt["system"], prompt["messages"])
 
     return {"answer": answer, "sources": cited_chunks(kept, answer)}
+
+
+def abstained(answer):
+    normalize = lambda s: s.strip().removesuffix(".").strip().lower()
+    return normalize(answer) == normalize(NO_ANSWER)
